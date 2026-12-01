@@ -1,68 +1,92 @@
 { config, pkgs, lib, inputs, ... }: let
   _config = config;
   _idea   = _config.programs.idea;
-  inherit (lib)
-    types
-    mkIf
-    mkOption
-    mkEnableOption
-    concatStringsSep;
 in {
 
-  options.programs.idea = mkOption {
-    description = ''
-      Local configuration for installation of IntelliJ IDEA.
-    '';
-    type = types.submodule ({ ... }: {
-      options = {
+  options = let
+    inherit (lib)
+      mkPackageOption
+      mkEnableOption
+      mkOption
+      types;
+  in {
+    programs.idea = mkOption {
+      description = ''
+        Local configuration for installation of IntelliJ IDEA.
+      '';
+      type = types.submodule ({ ... }: {
+        options = {
 
-        enable = mkEnableOption "idea";
+          enable = mkEnableOption "idea";
 
-        vmoptions = mkOption {
-          description = concatStringsSep "" [
-            "Values to populate $IDEA_HOME/idea64.vmoptions with."
-          ];
-          type = with types; nullOr (listOf str);
-          default = null;
-          example = [
-            "-Dide.managed.by.toolbox=false"
-            "-Xmx1735m"
-          ];
+          package = mkPackageOption pkgs [ "jetbrains" "idea" ] {};
+
+          vmoptions = mkOption {
+            description = ''
+              Values to populate $IDEA_HOME/idea64.vmoptions with.
+            '';
+            type = with types; nullOr (listOf str);
+            default = null;
+            example = [
+              "-Dide.managed.by.toolbox=false"
+              "-Xmx1735m"
+            ];
+          };
+
+          plugins = mkOption {
+            description = ''
+              IDs of the plugins to install with the IDE.
+            '';
+            type = with types; listOf str;
+            default = [];
+            example = [
+              "Docker"
+              "name.kropp.intellij.makefile"
+              "nix-idea"
+              "org.editorconfig.editorconfigjetbrains"
+              "org.jetbrains.plugins.terminal"
+              "org.jetbrains.plugins.yaml"
+            ];
+          };
+
         };
-
-        plugins = mkOption {
-          description = ''
-            IDs of the plugins to install with the IDE.
-          '';
-          type = with types; listOf str;
-          default = [];
-          example = [
-            "Docker"
-            "name.kropp.intellij.makefile"
-            "nix-idea"
-            "org.editorconfig.editorconfigjetbrains"
-            "org.jetbrains.plugins.terminal"
-            "org.jetbrains.plugins.yaml"
-          ];
-        };
-
-      };
-    });
-    default = {};
+      });
+      default = {};
+    };
   };
 
   config = let
+    inherit (lib)
+      concatStringsSep
+      attrValues
+      mkIf;
+    inherit (inputs.nix-jetbrains-plugins.lib)
+      pluginsForIde;
+    inherit (pkgs.jetbrains.plugins)
+      addPlugins;
 
-    ideaPkg = pkgs.jetbrains.idea;
+    # First resolve the plugin list for the currently selected IDE package.
+    plugins = pluginsForIde pkgs _idea.package _idea.plugins;
 
-    # https://github.com/theCapypara/nix-jetbrains-plugins/
-    idea = with inputs.nix-jetbrains-plugins.lib;
-      buildIdeWithPlugins pkgs ideaPkg _idea.plugins;
+    # Next reconstruct the IDE package to include all desired plugins.
+    ideaPkg = addPlugins _idea.package (attrValues plugins);
+
+    # Finally, patch the package to update vm options if appropriate.
+    ideaCfg = ideaPkg.overrideAttrs (attrsFinal: attrsPrev: attrsPrev // {
+
+      vmopts = if _idea.vmoptions != null
+        then concatStringsSep "\n" _idea.vmoptions
+        else null; # why not attrsPrev.vmopts?
+
+      # TODO: extraLdPath
+      # TODO: extraWrapperArgs
+
+    });
 
   in mkIf _idea.enable {
 
     # Add our package to the install list.
-    home.packages = [ idea ];
+    home.packages = [ ideaCfg ];
 
     xdg.dataFile."applications/idea.desktop" = {
       executable = true;
@@ -77,8 +101,8 @@ in {
             popular SCMs, Ant & Maven. Also known as IntelliJ.
           '';
           GenericName    = "Java, Kotlin, Groovy and Scala IDE from JetBrains";
-          Icon           = "${ideaPkg}/idea-ultimate/bin/idea"; # png or svg
-          Exec           = "${ideaPkg}/idea-ultimate/bin/idea";
+          Icon           = "${ideaCfg}/idea-ultimate/bin/idea"; # png or svg
+          Exec           = "${ideaCfg}/idea-ultimate/bin/idea";
           StartupWMClass = "jetbrains-idea";
           Version        = "1.5";
         };
@@ -86,24 +110,7 @@ in {
     };
 
     # Add our package to the remote list.
-    programs.jetbrains-remote.ides = [ idea ];
-
-    # Customise our IDE package.
-    nixpkgs.overlays = [
-      (final: prev: {
-
-        jetbrains = prev.jetbrains // {
-          idea = prev.jetbrains.idea.overrideAttrs (old: {
-
-            vmopts = if _idea.vmoptions != null
-              then concatStringsSep "\n" _idea.vmoptions
-              else null;
-
-          });
-        };
-
-      })
-    ];
+    programs.jetbrains-remote.ides = [ ideaCfg ];
 
   };
 

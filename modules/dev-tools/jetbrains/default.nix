@@ -12,7 +12,6 @@
 			idea = {
 				enable = true;
 				plugins = [
-					"com.euphoricity.gitignore"
 					"com.github.copilot"
 					"com.github.xepozz.gitcodeowners"
 					"com.intellij.kubernetes"
@@ -33,7 +32,6 @@
 					"org.jetbrains.plugins.remote-run"
 					"org.jetbrains.plugins.rest"
 					"org.jetbrains.plugins.ruby"
-					"org.jetbrains.plugins.ruby-chef"
 					"org.jetbrains.plugins.yaml"
 					"org.jetbrains.security.package-checker"
 					"org.sonarlint.idea"
