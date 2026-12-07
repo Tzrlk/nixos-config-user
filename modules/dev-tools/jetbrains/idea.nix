@@ -83,6 +83,9 @@ in {
 
     });
 
+    # Build a desktop item that works with WSLg. Gets created in
+    # ~/.nix-profile/share/applications/ and needs symlinking to
+    # /usr/share/applications to be picked-up.
     ideaApp = pkgs.makeDesktopItem {
 
       name        = _idea.package.name;
