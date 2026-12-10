@@ -9,18 +9,18 @@ in {
       mkOption
       types;
   in mkOption {
-		description = ''
-			Local configuration for installation of JetBrains Toolbox.
-		'';
-		type = types.submodule ({ ... }: {
-			options = {
+    description = ''
+      Local configuration for installation of JetBrains Toolbox.
+    '';
+    type = types.submodule ({ ... }: {
+      options = {
 
-				enable = mkEnableOption "jetbrains-toolbox";
+        enable = mkEnableOption "jetbrains-toolbox";
 
-			};
-		});
-		default = {};
-	};
+      };
+    });
+    default = {};
+  };
 
   config = let
     inherit (lib)
@@ -32,14 +32,14 @@ in {
     boxStore = "${boxDir}/.storage.json";
 
 
-	in mkIf _toolbox.enable {
+  in mkIf _toolbox.enable {
 
-		home.packages = [ pkgs.jetbrains-toolbox ];
+    home.packages = [ pkgs.jetbrains-toolbox ];
     home.sessionPath = [ "${boxDir}/scripts" ];
 
-		xdg.mimeApps.defaultApplications = {
-			"x-scheme-handler/jetbrains" = [ "jetbrains-toolbox.desktop" ];
-		};
+    xdg.mimeApps.defaultApplications = {
+      "x-scheme-handler/jetbrains" = [ "jetbrains-toolbox.desktop" ];
+    };
 
     # Post-apply script to set "preferredKeychain": "linux-fallback" in
     # ~/.local/share/JetBrains/Toolbox/.storage.json
@@ -77,5 +77,5 @@ in {
 #      ];
 #    };
 
-	};
+  };
 }
