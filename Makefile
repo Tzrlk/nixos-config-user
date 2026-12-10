@@ -5,6 +5,8 @@ ROOT_DIR := $(dir $(realpath $(lastword $(MAKEFILE_LIST))))
 CMD_NIX ?= nix
 CMD_HOME_MANAGER ?= $(shell command -v home-manager \
 	|| echo "${CMD_NIX} run 'github:nix-community/home-manager' --")
+CMD_NH ?= $(shell command -v nh \
+	|| echo "${CMD_NIX} run 'github:nix-community/nh' --")
 CMD_TYPENIX ?= $(shell command -v typenix \
 	|| echo "${CMD_NIX} run 'github:ryanrasti/typenix' --")
 
@@ -59,7 +61,7 @@ switch: .ALWAYS
 ## MISC #######################################################################
 
 lint: .ALWAYS
-	${CMD_TSLINT}
+	${CMD_TYPENIX}
 
 ## SETUP ######################################################################
 
