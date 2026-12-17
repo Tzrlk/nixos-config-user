@@ -31,7 +31,6 @@ in {
     boxDir   = "\${XDG_DATA_HOME}/JetBrains/Toolbox";
     boxStore = "${boxDir}/.storage.json";
 
-
   in mkIf _toolbox.enable {
 
     home.packages = [ pkgs.jetbrains-toolbox ];
@@ -43,27 +42,33 @@ in {
 
     # Post-apply script to set "preferredKeychain": "linux-fallback" in
     # ~/.local/share/JetBrains/Toolbox/.storage.json
-    # NOTE: `run` is used here to play nice with home-manager.
-    home.activation.toolbox-patch = entryAfter ["writeBoundary"] ''
+    # NOTE: `run` is used here to respect home-manager dry-run.
+    home.activation.toolbox-patch = entryAfter ["writeBoundary"] /* language=bash */ ''
 
       # Ensure the toolbox dir actually exists.
-      run mkdir -p "${boxDir}"
+      if [ ! -d "${boxDir}" ]; then
+        run mkdir -p "${boxDir}"
+      fi
 
-      # Ensure the storage file exists.
-      run ${pkgs.bash}/bin/bash -c '
-        if [ ! -f "${boxStore}" ]; then
-          echo "{}" >"${boxStore}"
-        fi
-      '
+      # Default content in case the file is missing.
+      content='{}'
 
-      # Update the storage file.
-      run ${pkgs.bash}/bin/bash -c '
-        updated="$(${pkgs.jq}/bin/jq \
+      # If the file does exist, however, we'll read it in and update it.
+      if [ -f "${boxStore}" ]; then
+        content="$(<"${boxStore}")"
+      fi
+
+      # Patch the content with the needed properties.
+      content="$$(
+        ${pkgs.jq}/bin/jq \
           '.preferredKeychain="linux-fallback"' \
-          "${boxStore}")"
-        echo "$${updated}" \
-          >"${boxStore}"
-      '
+          <<<"$${content}"
+      )"
+
+      # Finally, save the created/updated content
+      run ${pkgs.bash}/bin/bash -c "
+        echo \"$${content}\" >\"${boxStore}\"
+      "
 
     '';
 
