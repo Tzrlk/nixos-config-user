@@ -66,7 +66,6 @@ in {
       warn
       mkIf;
     inherit (nix-jetbrains-plugins.lib)
-      resolveIdePackage
       pluginsForIdeWith;
     inherit (pkgs.jetbrains.plugins)
       addPlugins;
@@ -80,8 +79,13 @@ in {
         then concatStringsSep "\n" _idea.vmoptions
         else prev.vmopts;
 
-      # TODO: extraLdPath
-      # TODO: extraWrapperArgs
+      extraLdPath = prev.extraLdPath ++ (with pkgs; [
+        libsecret # For native keychain support.
+      ]);
+
+      extraWrapperArgs = prev.extraWrapperArgs ++ [
+        # Nothing yet.
+      ];
 
     });
 
