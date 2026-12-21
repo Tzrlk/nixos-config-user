@@ -1,19 +1,29 @@
-{ config, pkgs, lib, ... }: let
-  _config        = config;
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
+let
+  _config = config;
   _snowflake-cli = _config.programs.snowflake-cli;
   inherit (lib)
     mkOption
-    mkIf;
+    mkIf
+    ;
   inherit (lib.types)
-    submodule;
+    submodule
+    ;
   inherit (lib.formats)
-    toml;
-in {
+    toml
+    ;
+in
+{
 
   options.programs.snowflake-cli = mkOption {
     description = "Command line client for the Snowflake database.";
-    type        = submodule (args: import ./opts.nix (args // { inherit pkgs; }));
-    default     = {};
+    type = submodule (args: import ./opts.nix (args // { inherit pkgs; }));
+    default = { };
   };
 
   config = mkIf _snowflake-cli.enable {

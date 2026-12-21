@@ -1,35 +1,38 @@
 { pkgs, ... }: {
 
-	imports = [
-		./aliases.nix
-		./commands.nix
-		./display.nix
-		./security.nix
-	];
+  imports = [
+    ./aliases.nix
+    ./commands.nix
+    ./display.nix
+    ./security.nix
+  ];
 
-	config = let
+  config =
+    let
 
-		package = pkgs.git.override { # Might need to do this with an overlay.
-			withLibsecret = true;
-		};
+      package = pkgs.git.override {
+        # Might need to do this with an overlay.
+        withLibsecret = true;
+      };
 
-	in {
-		programs.git = {
-			enable = true;
-			inherit package;
+    in
+    {
+      programs.git = {
+        enable = true;
+        inherit package;
 
-			lfs.enable = true;
+        lfs.enable = true;
 
-			settings = {
-				user.name = "Peter Cummuskey";
-				i18n.filesEncoding = "utf-8";
-				core = {
-					eol = "lf"; # Replaces autocrlf="input"
-					ignoreCase = false;
-				};
-			};
+        settings = {
+          user.name = "Peter Cummuskey";
+          i18n.filesEncoding = "utf-8";
+          core = {
+            eol = "lf"; # Replaces autocrlf="input"
+            ignoreCase = false;
+          };
+        };
 
-		};
-	};
+      };
+    };
 
 }

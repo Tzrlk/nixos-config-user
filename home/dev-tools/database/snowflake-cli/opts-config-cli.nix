@@ -1,16 +1,19 @@
-{ lib, ... }: let
+{ lib, ... }:
+let
   inherit (lib)
-    mkOption;
+    mkOption
+    ;
   inherit (lib.types)
-    submodule;
-in {
+    submodule
+    ;
+in
+{
   options = {
 
     features = mkOption {
-      description = ''
-      '';
-      type    = submodule (import ./opts-config-cli-features.nix);
-      default = {};
+      description = "";
+      type = submodule (import ./opts-config-cli-features.nix);
+      default = { };
     };
 
     logs = mkOption {
@@ -19,8 +22,8 @@ in {
         ERROR level messages to log files. To disable or customize logging,
         create a [cli.logs] section in your config.toml file.
       '';
-      type    = submodule (import ./opts-config-cli-logs.nix);
-      default = {};
+      type = submodule (import ./opts-config-cli-logs.nix);
+      default = { };
     };
 
   };

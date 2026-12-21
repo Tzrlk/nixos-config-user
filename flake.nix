@@ -91,7 +91,13 @@
   };
 
   outputs =
-    inputs @ { self, nixpkgs, flake-parts, home-manager, ... }:
+    inputs@{
+      self,
+      nixpkgs,
+      flake-parts,
+      home-manager,
+      ...
+    }:
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = import inputs.systems;
 
@@ -105,12 +111,12 @@
         #######################################################################
         # Expose overlays
         overlays = {
-          default                = import ./overlays/default.nix;
-          allow-unfree           = import ./overlays/allow-unfree.nix;
+          default = import ./overlays/default.nix;
+          allow-unfree = import ./overlays/allow-unfree.nix;
           allow-unfree-jetbrains = import ./overlays/allow-unfree-jetbrains.nix;
-          git-libsecret          = import ./overlays/git-libsecret.nix;
-          snowflake-cli          = import ./overlays/snowflake-cli.nix;
-          tflint                 = import ./overlays/tflint.nix;
+          git-libsecret = import ./overlays/git-libsecret.nix;
+          snowflake-cli = import ./overlays/snowflake-cli.nix;
+          tflint = import ./overlays/tflint.nix;
         };
 
         #######################################################################
@@ -118,7 +124,7 @@
         homeModules.default = ./home;
 
         #######################################################################
-#        templates = ./templates; # TODO: fix this.
+        #        templates = ./templates; # TODO: fix this.
 
       };
 
@@ -128,7 +134,7 @@
         _module.args.pkgs = import inputs.nixpkgs {
           inherit system;
           overlays = [
-#            self.overlays.lib
+            #            self.overlays.lib
           ];
         };
 

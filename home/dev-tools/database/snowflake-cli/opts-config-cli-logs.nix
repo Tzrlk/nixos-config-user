@@ -1,19 +1,23 @@
-{ lib, ... }: let
+{ lib, ... }:
+let
   inherit (lib)
-    mkOption;
+    mkOption
+    ;
   inherit (lib.types)
     externalPath
     bool
     enum
-    str;
-in {
+    str
+    ;
+in
+{
   options = {
 
     save_logs = mkOption {
       description = ''
         Indicates whether to save logs to files.
       '';
-      type    = bool;
+      type = bool;
       default = true;
     };
 
@@ -29,7 +33,12 @@ in {
         * `warning`
         * `error`
       '';
-      type = enum [ "debug" "info" "warning" "error" ];
+      type = enum [
+        "debug"
+        "info"
+        "warning"
+        "error"
+      ];
       default = "info";
     };
 
@@ -39,7 +48,7 @@ in {
         specified, the command creates a logs directory in the default
         config.toml file location.
       '';
-      type    = externalPath;
+      type = externalPath;
       default = "\${XDG_CONFIG_HOME}/snowflake-cli/logs";
     };
 

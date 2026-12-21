@@ -1,22 +1,28 @@
-{ inputs, system, pkgs, ... }: {
+{
+  inputs,
+  system,
+  pkgs,
+  ...
+}:
+{
 
-	imports = [
-		./settings.nix
-	];
+  imports = [
+    ./settings.nix
+  ];
 
-	config = {
+  config = {
 
-		home.packages = with pkgs; [
+    home.packages = with pkgs; [
 
-			# Make sure we have the currently included version of system
-			# manager available.
-			inputs.system-manager.packages.${system}.default
+      # Make sure we have the currently included version of system
+      # manager available.
+      inputs.system-manager.packages.${system}.default
 
-			# Make sure we have nh installed as well.
-			nh
+      # Make sure we have nh installed as well.
+      nh
 
-		];
+    ];
 
-	};
+  };
 
 }

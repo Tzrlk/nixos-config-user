@@ -1,7 +1,14 @@
-{ config, pkgs, lib, ... }: let
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
+let
   _config = config;
   _java = _config.programs.java;
-in {
+in
+{
 
   # Extend the existing home-manager module so we don't have to set JAVA_HOME
   # or deal with default package logic ourselves.
@@ -13,20 +20,27 @@ in {
     extras = lib.mkOption {
       description = "List of extra Java packages to install";
       type = lib.types.listOf lib.types.package;
-      default = [];
+      default = [ ];
     };
 
   };
 
   config = lib.mkIf _java.enable {
-    home.file = builtins.listToAttrs (builtins.map
-      (pkg: {
-        name = ".jdks/${pkg.pname}-${pkg.version}";
-        value = {
-          source = "${pkg.home}";
-        };
-      })
-      (lib.flatten [ _java.package _java.extras ]));
+    home.file = builtins.listToAttrs (
+      builtins.map
+        (pkg: {
+          name = ".jdks/${pkg.pname}-${pkg.version}";
+          value = {
+            source = "${pkg.home}";
+          };
+        })
+        (
+          lib.flatten [
+            _java.package
+            _java.extras
+          ]
+        )
+    );
   };
 
 }

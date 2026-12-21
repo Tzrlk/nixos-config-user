@@ -1,9 +1,13 @@
-{ lib, ... }: let
+{ lib, ... }:
+let
   inherit (lib)
-    mkOption;
+    mkOption
+    ;
   inherit (lib.types)
-    bool;
-in {
+    bool
+    ;
+in
+{
   options = {
 
     enable_separate_authentication_policy_id = mkOption {
@@ -22,7 +26,7 @@ in {
         `SNOWFLAKE_CLI` to your authentication policy before enabling the
         configuration parameter.
       '';
-      type    = bool;
+      type = bool;
       default = false;
     };
 

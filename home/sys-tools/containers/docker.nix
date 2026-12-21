@@ -1,39 +1,46 @@
-{ config, pkgs, lib, ... }: let
-	_config = config;
-	_docker-cli = _config.programs.docker-cli;
-in {
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
+let
+  _config = config;
+  _docker-cli = _config.programs.docker-cli;
+in
+{
 
-	config = {
+  config = {
 
-		home.packages = with pkgs; [
+    home.packages = with pkgs; [
 
-			# The docker engine.
-			docker
+      # The docker engine.
+      docker
 
-			# The actual engine that does the building.
-			docker-buildx
+      # The actual engine that does the building.
+      docker-buildx
 
-		];
+    ];
 
-		programs.docker-cli = {
-			enable    = true;
-			configDir = "${config.xdg.configHome}/docker";
-			contexts  = {
-				podman = {
-					Endpoints = {
-						docker = "unix:///run/user/${toString _config.home.uid}/podman/podman.sock";
-					};
-				};
-				docker = {
-					Endpoints = {
-						docker = "unix:///var/run/docker.sock";
-					};
-				};
-			};
-		};
+    programs.docker-cli = {
+      enable = true;
+      configDir = "${config.xdg.configHome}/docker";
+      contexts = {
+        podman = {
+          Endpoints = {
+            docker = "unix:///run/user/${toString _config.home.uid}/podman/podman.sock";
+          };
+        };
+        docker = {
+          Endpoints = {
+            docker = "unix:///var/run/docker.sock";
+          };
+        };
+      };
+    };
 
-		home.file."${_docker-cli.configDir}/config.json".force = true;
+    home.file."${_docker-cli.configDir}/config.json".force = true;
 
-	};
+  };
 
 }

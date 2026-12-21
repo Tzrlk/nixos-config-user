@@ -1,22 +1,22 @@
 { inputs, pkgs, ... }: {
 
-	config = {
+  config = {
 
-		home.packages = with pkgs; [
+    home.packages = with pkgs; [
 
-			# Nix LSP
-			nixd
+      # Nix LSP
+      nixd
 
-			# Nix doc generation
-			nixdoc
+      # Nix doc generation
+      nixdoc
 
-			# Nix formatter
-			nixfmt
+      # Nix formatter
+      nixfmt
 
-			# Nix Typing
-			inputs.typenix.packages.${pkgs.system}.typenix
+      # Nix Typing
+      inputs.typenix.packages.${pkgs.system}.typenix
 
-		];
+    ];
 
-	};
+  };
 }

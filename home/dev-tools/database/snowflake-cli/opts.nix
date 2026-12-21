@@ -1,18 +1,22 @@
-{ lib, pkgs, ... }: let
+{ lib, pkgs, ... }:
+let
   inherit (lib)
     mkOption
     mkEnableOption
-    mkPackageOption;
+    mkPackageOption
+    ;
   inherit (lib.types)
     submodule
     attrsOf
-    nullOr;
-in {
+    nullOr
+    ;
+in
+{
   options = {
 
     enable = mkEnableOption "snowflake-cli";
 
-    package = mkPackageOption pkgs "snowflake-cli" {};
+    package = mkPackageOption pkgs "snowflake-cli" { };
 
     config = mkOption {
       description = ''
@@ -26,7 +30,7 @@ in {
       description = ''
         Connection config for the Snowflake CLI.
       '';
-      type    = nullOr (attrsOf (submodule (import ./opts-connection.nix)));
+      type = nullOr (attrsOf (submodule (import ./opts-connection.nix)));
       default = null;
     };
 

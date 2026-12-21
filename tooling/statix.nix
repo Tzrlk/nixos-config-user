@@ -6,7 +6,7 @@
 
     # Enable statix checking as pre-commit hook.
     pre-commit.settings.hooks.statix = {
-      enable  = true;
+      enable = true;
       package = pkgs.statix;
     };
 

@@ -1,24 +1,26 @@
-{ lib, ... }: let
+{ lib, ... }:
+let
   inherit (lib)
-    mkOption;
+    mkOption
+    ;
   inherit (lib.types)
     submodule
-    str;
-in {
+    str
+    ;
+in
+{
   options = {
 
     default_connection_name = mkOption {
-      description = ''
-      '';
-      type    = str;
+      description = "";
+      type = str;
       default = "";
     };
 
     cli = lib.mkOption {
-      description = ''
-      '';
-      type    = submodule (import ./opts-config-cli.nix);
-      default = {};
+      description = "";
+      type = submodule (import ./opts-config-cli.nix);
+      default = { };
     };
 
   };

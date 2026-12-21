@@ -1,4 +1,10 @@
-{ config, pkgs, lib, ... }: let
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
+let
   _config = config;
   _ksystemlog = _config.programs.ksystemlog;
   inherit (lib)
@@ -6,28 +12,34 @@
     mkOption
     mkEnableOption
     mkPackageOption
-    mkIf;
-in {
+    mkIf
+    ;
+in
+{
 
-  options.programs.ksystemlog = with types; mkOption {
-    type = submodule ({ ... }: {
-      options = {
+  options.programs.ksystemlog =
+    with types;
+    mkOption {
+      type = submodule (
+        { ... }: {
+          options = {
 
-        enable = mkEnableOption "ksystemlog";
+            enable = mkEnableOption "ksystemlog";
 
-        package = mkPackageOption pkgs "kdePackages.ksystemlog" {};
+            package = mkPackageOption pkgs "kdePackages.ksystemlog" { };
 
-#        config
+            #        config
 
-      };
-    });
-  };
+          };
+        }
+      );
+    };
 
   config = mkIf _ksystemlog.enable {
     home.packages = [ _ksystemlog.package ];
 
     xdg.configFile = {
-#      "ksystemlog/ksystemlogrc" = {};
+      #      "ksystemlog/ksystemlogrc" = {};
     };
   };
 

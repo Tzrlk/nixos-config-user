@@ -1,7 +1,7 @@
 final: prev: {
 
-	git = prev.git.override {
-		withLibsecret = true;
-	};
+  git = prev.git.override {
+    withLibsecret = true;
+  };
 
 }
