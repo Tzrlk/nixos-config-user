@@ -23,6 +23,7 @@
           "com.microsoft.tooling.msservices.intellij.azure"
           "com.redhat.devtools.lsp4ij"
           "Docker"
+          "intellij.python.dap.plugin"
           "mobi.hsz.idea.gitignore"
           "name.kropp.intellij.makefile"
           "net.sjrx.intellij.plugins.systemdunitfiles"
