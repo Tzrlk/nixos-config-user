@@ -1,5 +1,6 @@
 # Just sets up git-hooks for execution of check and fmt actions, along with
 # some extra check activations that aren't complex enough for their own file.
+# https://github.com/cachix/git-hooks.nix
 { inputs, ... }: {
   imports = [ inputs.git-hooks.flakeModule ];
   perSystem = { pkgs, ... }: {
@@ -31,10 +32,8 @@
           # YAML
           yamllint.enable = true;
 
-          # TODO: https://github.com/cachix/git-hooks.nix
-          # * https://github.com/commitizen-tools/commitizen
-          # * gitlint?
-          #
+          # TODO: https://github.com/commitizen-tools/commitizen
+          # TODO: gitlint?
 
         };
       };

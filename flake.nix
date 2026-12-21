@@ -96,6 +96,8 @@
       systems = import inputs.systems;
 
       imports = [
+        home-manager.flakeModules.home-manager
+        ./tooling
       ];
 
       flake = {
