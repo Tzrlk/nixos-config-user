@@ -1,7 +1,7 @@
 { ... }: {
   imports = [
     ./git-hooks.nix
-#    ./nixfmt.nix
+    ./nixfmt.nix
     ./nixtest.nix
     ./statix.nix
     ./treefmt.nix

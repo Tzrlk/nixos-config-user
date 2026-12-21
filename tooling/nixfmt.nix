@@ -1,4 +1,5 @@
-# This just enables and configures nixfmt within treefmt-nix.
+# This just enables and configures nixfmt within treefmt-nix and pre-commit.
+# NOTE: nixfmt-rfc-style is now just an alias for nixfmt.
 { ... }: {
   imports = [
     ./git-hooks.nix
