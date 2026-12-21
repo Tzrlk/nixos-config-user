@@ -100,8 +100,6 @@
 
       flake = {
 
-#        homeConfigurations.default = self.homeConfigurations.${system};
-
         #######################################################################
         # Expose overlays
         overlays = {
@@ -115,7 +113,7 @@
 
         #######################################################################
         # Exposing the config directly as modules.
-        nixosModules.default = ./modules;
+        homeModules.default = ./home;
 
         #######################################################################
 #        templates = ./templates; # TODO: fix this.
