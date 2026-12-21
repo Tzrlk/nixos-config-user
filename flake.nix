@@ -1,30 +1,53 @@
 {
   description = "NixOS User Configuration";
 
+  nixConfig = {
+  };
+
   inputs = {
 
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    # Flake Utils
     systems.url = "github:nix-systems/x86_64-linux";
-    nix-flake-tests.url = "github:antifuchs/nix-flake-tests";
     flake-parts.url = "github:hercules-ci/flake-parts";
-    fromJsonSchema.url = "github:friedow/fromJsonSchema";
+    nix-flake-tests.url = "github:antifuchs/nix-flake-tests";
+    nixtest.url = "gitlab:TECHNOFAB/nixtest?dir=lib";
 
-    flake-utils = {
-      url = "github:numtide/flake-utils";
-      inputs.systems.follows = "systems";
-    };
-    home-manager = {
-      url = "github:nix-community/home-manager";
+    # Nixpkgs itself
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+
+    # Nix Utils
+    fromJsonSchema = {
+      url = "github:friedow/fromJsonSchema";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # Nix tooling (feels like this should be a sub-flake)
+    git-hooks = {
+      url = "github:cachix/git-hooks.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     typenix = {
       url = "github:ryanrasti/typenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Frameworks
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    system-manager = {
+      url = "github:numtide/system-manager/main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Resources
+    erosanix = {
+      url = "github:emmanuelrosa/erosanix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nixpkgs-ruby = {
       url = "github:bobvanderlinden/nixpkgs-ruby";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -34,47 +57,83 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Only used to add the system manager tool to the user path, not to
-    # actually build any config.
-    system-manager = {
-      url = "github:numtide/system-manager/main";
+    # Applications
+    nix-gui = {
+      url = "github:nix-gui/nix-gui";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    optnix = {
+      url = "sourcehut:~watersucks/optnix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-tree = {
+      url = "github:utdemir/nix-tree";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-output-monitor = {
+      url = "github:maralorn/nix-output-monitor";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.git-hooks.follows = "git-hooks";
+    };
+    dix = {
+      url = "github:manic-systems/dix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    manix = {
+      url = "github:mlvzk/manix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nh = {
+      url = "github:nix-community/nh";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
   };
 
-  outputs = inputs @ {
-    self,
-    nixpkgs,
-    flake-utils,
-    home-manager,
-    ...
-  }: let
-    system = builtins.head inputs.system;
+  outputs =
+    inputs @ { self, nixpkgs, flake-parts, home-manager, ... }:
+    flake-parts.lib.mkFlake { inherit inputs; } {
+      systems = import inputs.systems;
 
-  in {
-    nixosModules.default = self.nixosModules.${system};
-    homeConfigurations.default = self.homeConfigurations.${system};
+      imports = [
+      ];
 
-    #######################################################################
-    # Expose overlays
-    overlays = {
-      default                = import ./overlays/default.nix;
-      allow-unfree           = import ./overlays/allow-unfree.nix;
-      allow-unfree-jetbrains = import ./overlays/allow-unfree-jetbrains.nix;
-      git-libsecret          = import ./overlays/git-libsecret.nix;
-      snowflake-cli          = import ./overlays/snowflake-cli.nix;
-      tflint                 = import ./overlays/tflint.nix;
+      flake = {
+
+#        homeConfigurations.default = self.homeConfigurations.${system};
+
+        #######################################################################
+        # Expose overlays
+        overlays = {
+          default                = import ./overlays/default.nix;
+          allow-unfree           = import ./overlays/allow-unfree.nix;
+          allow-unfree-jetbrains = import ./overlays/allow-unfree-jetbrains.nix;
+          git-libsecret          = import ./overlays/git-libsecret.nix;
+          snowflake-cli          = import ./overlays/snowflake-cli.nix;
+          tflint                 = import ./overlays/tflint.nix;
+        };
+
+        #######################################################################
+        # Exposing the config directly as modules.
+        nixosModules.default = ./modules;
+
+        #######################################################################
+#        templates = ./templates; # TODO: fix this.
+
+      };
+
+      perSystem = { system, ... }: {
+
+        # Consistent 'pkgs' flake module argument across systems.
+        _module.args.pkgs = import inputs.nixpkgs {
+          inherit system;
+          overlays = [
+#            self.overlays.lib
+          ];
+        };
+
+      };
+
     };
 
-  } // flake-utils.lib.eachDefaultSystem (system: {
-
-    #######################################################################
-    # Exposing the config directly as modules.
-    nixosModules = ./modules;
-
-    #######################################################################
-#    templates = ./templates; # TODO: fix this.
-
-  });
 }
