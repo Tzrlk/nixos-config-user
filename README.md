@@ -26,5 +26,5 @@ of this flake quicker and easier.
 * Switched to a flake-parts structure due to ongoing complexity.
 * All `default.nix` files should be (converted to) flake-parts modules.
 * All sources (apart from templates) could be put under a single src/ root,
-  but there are definitely trade-offs with that. Maybe keep "home", but put
-  the overlays next to where they're actually intended to be used.
+	but there are definitely trade-offs with that. Maybe keep "home", but put
+	the overlays next to where they're actually intended to be used.

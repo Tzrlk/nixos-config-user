@@ -1,9 +1,9 @@
 { ... }: {
-  # TODO: https://github.com/oppiliappan/statix ?
   imports = [
-#    ./git-hooks.nix
+    ./git-hooks.nix
 #    ./nixfmt.nix
     ./nixtest.nix
+    ./statix.nix
     ./treefmt.nix
     ./typenix.nix
   ];

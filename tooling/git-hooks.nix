@@ -23,9 +23,6 @@
           mdsh.enable = true;
           markdownlint.enable = true;
 
-          # Nix
-          statix.enable = true;
-
           # TOML
           check-toml.enable = true;
 
