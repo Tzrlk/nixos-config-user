@@ -1,0 +1,19 @@
+extends: default
+
+rules:
+
+  brackets:
+    max-spaces-inside: 1
+    max-spaces-inside-empty: 0
+
+  colons:
+    max-spaces-before: 0
+    max-spaces-after: -1
+
+  document-start: disable
+
+  line-length:
+    allow-non-breakable-inline-mappings: true
+
+  truthy:
+    check-keys: false

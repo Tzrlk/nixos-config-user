@@ -8,11 +8,11 @@ with lib;
 {
 
   options.programs.powershell = mkOption {
-    description = concatStringsSep "" [
-      "Powershell installation config."
-    ];
+    description = ''
+      Powershell installation config.
+    '';
     type = types.submodule (
-      { ... }: {
+      { _ }: {
         options = {
 
           enable = mkEnableOption "powershell";

@@ -1,0 +1,17 @@
+# https://github.com/DavidAnson/markdownlint/blob/main/schema/.markdownlint.yaml
+default: true
+
+# Empty lines around headers.
+MD022:
+  lines_below: 0
+
+# Line length
+MD013:
+  line_length: 120
+  tables: false
+
+# lines around fenced code blocks.
+MD031: false
+
+# Lines around lists.
+MD032: false

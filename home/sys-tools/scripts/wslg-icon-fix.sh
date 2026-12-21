@@ -9,7 +9,6 @@ set -e
 cr="\033[31m"
 cg="\033[32m"
 cy="\033[33m"
-cb="\033[34m"
 cx="\033[0m"
 
 function log_info() {

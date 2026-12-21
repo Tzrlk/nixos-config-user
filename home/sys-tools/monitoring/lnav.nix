@@ -62,7 +62,7 @@ in
     in
     mkOption {
       type = types.submodule (
-        { ... }: {
+        { _ }: {
           options = {
 
             enable = mkEnableOption "lnav";

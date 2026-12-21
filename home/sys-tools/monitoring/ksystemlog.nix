@@ -21,7 +21,7 @@ in
     with types;
     mkOption {
       type = submodule (
-        { ... }: {
+        { _ }: {
           options = {
 
             enable = mkEnableOption "ksystemlog";

@@ -2,13 +2,12 @@
 
 ROOT_DIR := $(dir $(realpath $(lastword $(MAKEFILE_LIST))))
 
+# Function to resolve commands available via nix flakes.
+.nix-cmd = $(shell command -v ${1} || echo "${CMD_NIX} run ${2} --")
+
 CMD_NIX ?= nix
-CMD_HOME_MANAGER ?= $(shell command -v home-manager \
-	|| echo "${CMD_NIX} run 'github:nix-community/home-manager' --")
-CMD_NH ?= $(shell command -v nh \
-	|| echo "${CMD_NIX} run 'github:nix-community/nh' --")
-CMD_TYPENIX ?= $(shell command -v typenix \
-	|| echo "${CMD_NIX} run 'github:ryanrasti/typenix' --")
+CMD_HOME_MANAGER ?= $(call .nix-cmd,home-manager,github:nix-community/home-manager)
+CMD_NH ?= $(call .nix-cmd,nh,github:nix-community/nh)
 
 SYSTEM ?= x86_64-linux
 
@@ -59,9 +58,41 @@ switch: .ALWAYS
 	$(call .home,${@})
 
 ## MISC #######################################################################
+CMD_EDITORCONFIG_CHECKER ?= $(call .nix-cmd,editorconfig-checker,nixpkgs\#editorconfig-checker)
+CMD_MDLINT               ?= $(call .nix-cmd,markdownlint,nixpkgs\#markdownlint-cli)
+CMD_STATIX               ?= $(call .nix-cmd,statix,nixpkgs\#statix)
+CMD_TYPENIX              ?= $(call .nix-cmd,typenix,github:ryanrasti/typenix)
 
-lint: .ALWAYS
-	${CMD_TYPENIX}
+lint: \
+		editorconfig-checker \
+		markdownlint \
+		statix \
+		typenix
+
+editorconfig-checker: \
+		.editorconfig-checker.json \
+		.editorconfig \
+		.ALWAYS
+	@${CMD_EDITORCONFIG_CHECKER} \
+		--config=${<}
+
+markdownlint: \
+		.markdownlint.yml \
+		.ALWAYS
+	@${CMD_MDLINT} \
+		--config=${<} \
+		--ignore 'result/**' \
+		'**/*.md'
+
+statix: \
+		statix.toml \
+		.ALWAYS
+	@${CMD_STATIX} check
+
+typenix: \
+		tsconfig.json \
+		.ALWAYS
+	@${CMD_TYPENIX} --noEmit
 
 ## SETUP ######################################################################
 

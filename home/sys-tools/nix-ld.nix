@@ -26,7 +26,7 @@ in
         Local configuration for LD_LIBRARY_PATH.
       '';
       type = types.submodule (
-        { ... }: {
+        { _ }: {
           options = {
 
             enable = mkEnableOption "nix-ld";

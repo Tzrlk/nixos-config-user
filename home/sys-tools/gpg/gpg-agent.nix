@@ -1,4 +1,4 @@
-{ ... }: {
+{ _ }: {
 
   # https://nix-community.github.io/home-manager/options.xhtml#opt-services.gpg-agent.enable
   services.gpg-agent = {

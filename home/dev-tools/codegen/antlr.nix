@@ -8,12 +8,12 @@ with lib;
 {
 
   options.programs.antlr = mkOption {
-    description = concatStringsSep "" [
-      "Powerful parser generator"
-    ];
+    description = ''
+      Powerful parser generator
+    '';
     default = { };
     type = types.submodule (
-      { ... }: {
+      { _ }: {
         options = {
           enable = mkEnableOption "antlr";
           package = mkPackageOption pkgs "antlr" { };

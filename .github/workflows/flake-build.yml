@@ -1,3 +1,4 @@
+---
 name: Flake Build
 
 on:
@@ -35,4 +36,4 @@ jobs:
         run:  nix flake check
 
       - name: build-flake
-        run:  nix build .#homeConfigurations.nixos.activationPackage --no-write-lock-file
+        run:  nix build .#homeConfigurations.nixos.activationPackage

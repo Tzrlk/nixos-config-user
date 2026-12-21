@@ -39,19 +39,23 @@
     # Extensions
     config-wsl = {
       url = "github:Tzrlk/nixos-config-wsl";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.system-manager.follows = "system-manager";
-      inputs.home-manager.follows = "home-manager";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        system-manager.follows = "system-manager";
+        home-manager.follows = "home-manager";
+      };
     };
     config-user = {
       url = "github:Tzrlk/nixos-config-user";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.home-manager.follows = "home-manager";
-      inputs.system-manager.follows = "system-manager";
-      inputs.nixpkgs-ruby.follows = "nixpkgs-ruby";
-      inputs.nix-jetbrains-plugins.follows = "nix-jetbrains-plugins";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        home-manager.follows = "home-manager";
+        system-manager.follows = "system-manager";
+        nixpkgs-ruby.follows = "nixpkgs-ruby";
+        nix-jetbrains-plugins.follows = "nix-jetbrains-plugins";
+      };
     };
 
   };
@@ -81,7 +85,7 @@
         modules = [
           config-wsl.nixosModules.${system}
           self.nixosModules.system
-          ({ ... }: {
+          ({ _ }: {
           })
         ];
         extraSpecialArgs = {
@@ -98,7 +102,7 @@
           inherit system;
           config.allowUnfree = true;
           overlays = [
-            #					config-wsl.overlays.${system}
+            # config-wsl.overlays.${system}
             (final: prev: {
 
               # Ensure all versions of gnome-keyring aren't using the wrapper scripts that
@@ -113,10 +117,10 @@
         modules = [
           config-user.nixosModules.${system}
           self.nixosModules.home
-          ({ ... }: {
+          ({ _ }: {
             home = {
+              inherit username;
               stateVersion = "25.05";
-              username = username;
               homeDirectory = "/home/${username}";
             };
           })

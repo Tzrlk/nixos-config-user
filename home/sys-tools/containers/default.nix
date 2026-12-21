@@ -1,4 +1,4 @@
-{ ... }: {
+{ _ }: {
   imports = [
     ./podman.nix
     ./podman-compose.nix

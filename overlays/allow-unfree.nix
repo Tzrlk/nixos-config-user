@@ -3,7 +3,12 @@ final: prev: {
 
     allowUnfreePredicate =
       pkg:
-      builtins.elem (pkg.pname or (builtins.parseDrvName pkg.name).name) final.config.allowUnfreeList;
+      let
+        inherit (final.config) allowUnfreeList;
+        name = (builtins.parseDrvName pkg.name).name;
+        pname = pkg.pname or name;
+      in
+      builtins.elem pname allowUnfreeList;
 
     allowUnfreeList = prev.config.allowUnfreeList or [ ];
 

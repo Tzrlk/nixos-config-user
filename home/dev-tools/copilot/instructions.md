@@ -5,7 +5,8 @@ applyTo: '**/*.instructions.md'
 
 # Custom Instructions File Guidelines
 
-Instructions for creating effective and maintainable custom instruction files that guide GitHub Copilot in generating domain-specific code and following project conventions.
+Instructions for creating effective and maintainable custom instruction files that guide GitHub Copilot in generating
+domain-specific code and following project conventions.
 
 ## Project Context
 
@@ -30,10 +31,10 @@ applyTo: 'glob pattern for target files (e.g., **/*.ts, **/*.py)'
 
 - **description**: Single-quoted string, 1-500 characters, clearly stating the purpose
 - **applyTo**: Glob pattern(s) specifying which files these instructions apply to
-	- Single pattern: `'**/*.ts'`
-	- Multiple patterns: `'**/*.ts, **/*.tsx, **/*.js'`
-	- Specific files: `'src/**/*.py'`
-	- All files: `'**'`
+  - Single pattern: `'**/*.ts'`
+  - Multiple patterns: `'**/*.ts, **/*.tsx, **/*.js'`
+  - Specific files: `'src/**/*.py'`
+  - All files: `'**'`
 
 ## File Structure
 
@@ -64,12 +65,14 @@ Provide concrete examples with clear labels:
 
 ```markdown
 ### Good Example
+
 \`\`\`language
 // Recommended approach
 code example here
 \`\`\`
 
 ### Bad Example
+
 \`\`\`language
 // Avoid this pattern
 code example here
@@ -109,11 +112,11 @@ code example here
 - Add constraints after observed failures, not hypothetical edge cases
 - Prefer high-signal examples over exhaustive decision tables
 
-| Altitude | Failure Mode | Result |
-| --- | --- | --- |
-| Over-specified | Brittle if-else prose | Breaks on unlisted cases |
-| Under-specified | Assumes shared context | Generic outputs |
-| Right altitude | Heuristics + examples | Stable, generalizable quality |
+| Altitude        | Failure Mode           | Result                        |
+|-----------------|------------------------|-------------------------------|
+| Over-specified  | Brittle if-else prose  | Breaks on unlisted cases      |
+| Under-specified | Assumes shared context | Generic outputs               |
+| Right altitude  | Heuristics + examples  | Stable, generalizable quality |
 
 ### Common Patterns to Include
 
@@ -144,7 +147,7 @@ code example here
 ## Common Issues
 
 | Issue            | Solution            | Example                       |
-| ---------------- | ------------------- | ----------------------------- |
+|------------------|---------------------|-------------------------------|
 | Magic numbers    | Use named constants | `const MAX_RETRIES = 3`       |
 | Deep nesting     | Extract functions   | Refactor nested if statements |
 | Hardcoded values | Use configuration   | Store API URLs in config      |
@@ -154,22 +157,24 @@ code example here
 
 ```markdown
 ### Good Example - Using TypeScript interfaces
+
 \`\`\`typescript
 interface User {
-  id: string;
-  name: string;
-  email: string;
+id: string;
+name: string;
+email: string;
 }
 
 function getUser(id: string): User {
-  // Implementation
+// Implementation
 }
 \`\`\`
 
 ### Bad Example - Using any type
+
 \`\`\`typescript
 function getUser(id: any): any {
-  // Loses type safety
+// Loses type safety
 }
 \`\`\`
 ```
@@ -229,16 +234,19 @@ Brief introduction and context.
 ## Code Standards
 
 ### Naming Conventions
+
 - Rule 1
 - Rule 2
 
 ### File Organization
+
 - Structure 1
 - Structure 2
 
 ## Common Patterns
 
 ### Pattern 1
+
 Description and example
 
 \`\`\`language
@@ -246,6 +254,7 @@ code example
 \`\`\`
 
 ### Pattern 2
+
 Description and example
 
 ## Validation

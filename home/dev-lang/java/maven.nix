@@ -15,7 +15,7 @@ in
     description = "Java build tool.";
     default = { };
     type = lib.types.submodule (
-      { ... }: {
+      { _ }: {
         options = {
           enable = lib.mkEnableOption "maven";
           package = lib.mkPackageOption pkgs "maven" { };

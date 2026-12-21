@@ -46,8 +46,8 @@ pypkgs.buildPythonPackage rec {
     uv-build
   ];
   postPatch = ''
-    		substituteInPlace pyproject.toml \
-    			--replace-fail "uv_build>=0.8.15,<0.9.0" "uv_build>=0.8.15"
-    	'';
+    substituteInPlace pyproject.toml \
+    --replace-fail "uv_build>=0.8.15,<0.9.0" "uv_build>=0.8.15"
+  '';
 
 }

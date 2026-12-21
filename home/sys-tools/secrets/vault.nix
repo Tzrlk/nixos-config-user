@@ -8,7 +8,7 @@ with lib;
 let
 
   vshOpts = types.submodule (
-    { ... }: {
+    { _ }: {
       options = {
         enable = mkEnableOption "vsh";
         package = mkPackageOption pkgs "vsh" { };
@@ -17,7 +17,7 @@ let
   );
 
   hcpOpts = types.submodule (
-    { ... }: {
+    { _ }: {
       options = {
         enable = mkEnableOption "hcp";
         package = mkPackageOption pkgs "hcp" { };
@@ -26,7 +26,7 @@ let
   );
 
   utilOpts = types.submodule (
-    { ... }: {
+    { _ }: {
       options = {
 
         vsh = mkOption {
@@ -46,7 +46,7 @@ let
   );
 
   vaultOpts = types.submodule (
-    { ... }: {
+    { _ }: {
       options = {
 
         # Core options

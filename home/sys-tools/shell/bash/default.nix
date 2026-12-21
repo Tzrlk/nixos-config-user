@@ -1,4 +1,4 @@
-{ ... }: {
+{ _ }: {
 
   # TODO:
   # * https://github.com/Bash-it/bash-it

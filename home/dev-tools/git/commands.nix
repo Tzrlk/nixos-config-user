@@ -1,4 +1,4 @@
-{ ... }: {
+{ _ }: {
 
   # https://nix-community.github.io/home-manager/options.xhtml#opt-programs.git.aliases
   # https://git-scm.com/docs/git-config

@@ -1,4 +1,4 @@
-{ ... }: {
+{ _ }: {
 
   # Just try and use the main windows version of edge.
   home.sessionVariables = {

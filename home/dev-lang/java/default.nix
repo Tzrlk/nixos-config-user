@@ -1,4 +1,4 @@
-{ ... }: {
+{ _ }: {
   imports = [
     ./java.nix
     ./gradle.nix

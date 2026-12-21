@@ -30,7 +30,7 @@ in
           Local configuration for installation of IntelliJ IDEA.
         '';
         type = types.submodule (
-          { ... }: {
+          { _ }: {
             options = {
 
               enable = mkEnableOption "idea";
@@ -106,9 +106,9 @@ in
               libsecret # For native keychain support.
             ]);
 
-          extraWrapperArgs = prev.extraWrapperArgs ++ [
-            # Nothing yet.
-          ];
+          # Nothing yet.
+          # extraWrapperArgs = prev.extraWrapperArgs ++ [
+          # ];
 
         }
       );

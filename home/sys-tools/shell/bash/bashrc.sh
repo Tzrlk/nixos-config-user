@@ -12,6 +12,7 @@ debug "${BASH_SOURCE[0]}" 'starting.'
 ###############################################################################
 if [[ $- == *i* ]]; then
 	debug "${BASH_SOURCE[0]}" 'initialising bleh.sh.'
+	# shellcheck source=/dev/null
 	source -- "$(blesh-share)/ble.sh" \
 		--attach=none
 fi
@@ -27,7 +28,7 @@ fi
 debug "${BASH_SOURCE[0]}" 'loading extensions.'
 # Delegate to files included in a config dir.
 for file in ~/.bashrc.d/*.sh; do
-	# shellcheck source=.bashrc.d/*.sh
+	# shellcheck source=/dev/null
 	. "${file}"
 done
 unset file
